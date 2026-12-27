@@ -1,0 +1,239 @@
+"""Verzamelt dagelijks koppen en links van interviews met wielrenners."""
+import datetime as dt, difflib, html, json, os, re, time, unicodedata, urllib.error, urllib.parse, urllib.request
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+
+# taal|hl|gl|ceid|zoekopdrachten gescheiden door ;
+EDITIES = """Nederlands|nl|NL|nl|interview wielrenner;interview wielrenster
+Vlaams|nl|BE|nl|interview renner koers
+Frans|fr|FR|fr|interview cycliste;entretien coureur cyclisme;cycliste professionnel confie
+Italiaans|it|IT|it|intervista ciclismo
+Spaans|es|ES|es|entrevista ciclista
+Spaans (Colombia)|es-419|CO|es-419|entrevista ciclista
+Portugees|pt-PT|PT|pt-150|entrevista ciclismo
+Braziliaans|pt-BR|BR|pt-419|entrevista ciclista estrada
+Engels|en-GB|GB|en|interview cyclist;interview WorldTour
+Engels (VS)|en-US|US|en|interview "pro cyclist"
+Duits|de|DE|de|Interview Radprofi;Interview Radsport
+Deens|da|DK|da|interview cykelrytter
+Noors|no|NO|no|intervju syklist
+Zweeds|sv|SE|sv|intervju cyklist
+Pools|pl|PL|pl|wywiad kolarz
+Tsjechisch|cs|CZ|cs|rozhovor cyklista
+Sloveens|sl|SI|sl|intervju kolesar
+Japans|ja|JP|ja|インタビュー ロードレース 選手
+Chinees|zh-CN|CN|zh-Hans|公路自行车 车手 专访"""
+
+def haal(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "wielerinterviews/1.0 (persoonlijk gebruik)"})
+    with urllib.request.urlopen(req, timeout=90) as r:
+        return r.read()
+
+def norm(s):
+    s = unicodedata.normalize("NFKD", s.casefold())
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return " ".join(re.findall(r"\w+", s))
+
+MODEL = "gemini-3.5-flash-lite"
+
+REGELS = """Je beoordeelt krantenkoppen. Keur alleen goed (ok=true) als het vrijwel zeker
+een interview is met een NU ACTIEVE professionele wegwielrenner of -renster.
+Keur af: oud-renners, veldrijden, mountainbike, baan, amateurs, ploegleiders,
+uitslagen, nieuws, transfers, voorbeschouwingen en alles waarover je twijfelt.
+Antwoord met een JSON-array, voor elke kop een object:
+{"i": nummer, "ok": true/false, "renner": "volledige naam", "onderwerp": "max 12 woorden, eigen woorden, Nederlands"}
+Koppen:
+"""
+
+def beoordeel(data):
+    key = os.environ.get("GEMINI_API_KEY")
+    if not key:
+        raise SystemExit("GEMINI_API_KEY ontbreekt")
+    nieuw = sorted((t for t, v in data.items() if "ok" not in v),
+                   key=lambda t: data[t]["datum"], reverse=True)
+    for start in range(0, min(len(nieuw), 1200), 80):
+        deel = nieuw[start:start + 80]
+        tekst = REGELS + "\n".join(f"{i}. {t}" for i, t in enumerate(deel))
+        body = {"contents": [{"parts": [{"text": tekst}]}],
+                "generationConfig": {"responseMimeType": "application/json"}}
+        req = urllib.request.Request(
+            f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
+            json.dumps(body).encode(), {"Content-Type": "application/json", "x-goog-api-key": key})
+        try:
+            for poging in range(5):
+                try:
+                    with urllib.request.urlopen(req, timeout=180) as r:
+                        uit = json.load(r)["candidates"][0]["content"]["parts"]
+                    break
+                except urllib.error.HTTPError as e:
+                    if e.code not in (429, 500, 503) or poging == 4:
+                        raise
+                    print("AI even niet beschikbaar, nieuwe poging:", e.code)
+                    time.sleep(30 * (poging + 1))
+            for o in json.loads("".join(p.get("text", "") for p in uit)):
+                i = o.get("i")
+                if isinstance(i, int) and 0 <= i < len(deel):
+                    data[deel[i]].update(ok=o.get("ok") is True, renner=str(o.get("renner") or ""),
+                                         onderwerp=str(o.get("onderwerp") or ""))
+        except Exception as e:
+            print("AI-controle mislukt:", e)
+            break
+        time.sleep(10)
+
+def norm(s):
+    s = unicodedata.normalize("NFKD", s.casefold())
+    s = "".join(c for c in s if not unicodedata.combining(c))
+    return " ".join(re.findall(r"\w+", s))
+
+def sleutel(naam):
+    return norm(naam.translate(str.maketrans({"ø": "o", "Ø": "O", "ł": "l", "Ł": "L", "đ": "d", "æ": "ae", "ß": "ss"})))
+
+def lijst(bestand):
+    if not Path(bestand).exists():
+        return {}
+    regels = Path(bestand).read_text(encoding="utf-8-sig").splitlines()
+    return {sleutel(n): n.strip() for n in regels if n.strip()}
+
+def match(naam, namen):
+    k = sleutel(naam)
+    if k in namen:
+        return namen[k]
+    delen = set(k.split())
+    for r, n in namen.items():
+        d = set(r.split())
+        if min(len(d), len(delen)) > 1 and (d <= delen or delen <= d):
+            return n
+    dicht = difflib.get_close_matches(k, namen, 1, 0.88)
+    return namen[dicht[0]] if dicht else None
+
+def site(titel):
+    return titel.rsplit(" - ", 1)[-1]
+
+def groepeer(data, namen):
+    """Zelfde renner binnen 4 dagen = waarschijnlijk hetzelfde interview."""
+    weg = set()
+    if Path("uitsluiten.txt").exists():
+        weg = {norm(n) for n in Path("uitsluiten.txt").read_text(encoding="utf-8").splitlines()}
+    groepen = []
+    for titel, v in sorted(data.items(), key=lambda x: x[1]["datum"], reverse=True):
+        renner, tab = v.get("renner", ""), "overige"
+        k = sleutel(renner)
+        # eerst exact in beide lijsten, pas daarna bij benadering
+        hit = next(((t, n[k]) for t, n in namen.items() if k in n), None) or next(
+            ((t, m) for t, n in namen.items() if k and (m := match(renner, n))), None)
+        if hit:
+            tab, renner = hit
+        naam = norm(renner or "")
+        if not v.get("ok") or not naam or naam in weg:
+            continue
+        dag = dt.date.fromisoformat(v["datum"])
+        for g in groepen:
+            if g["naam"] == naam and (g["dag"] - dag).days <= 4:
+                g["meer"].append((site(titel), v))
+                break
+        else:
+            groepen.append({"naam": naam, "renner": renner, "dag": dag, "v": v, "site": site(titel), "meer": [], "tab": tab})
+    return groepen
+
+PAGINA = """<!doctype html><html lang="nl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wielerinterviews</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f9;--kaart:#fff;--tekst:#0f172a;--zacht:#64748b;--lijn:#e6e9ee;--accent:#4f46e5;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0d12;--kaart:#141821;--tekst:#f1f5f9;--zacht:#94a3b8;--lijn:#242a36;--accent:#a5b4fc;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tekst);font:16px/1.5 Inter,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--lijn)}
+header>div,main{max-width:680px;margin:auto;padding:14px 16px}
+h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.03em}small{color:var(--zacht);font-size:13px}
+nav{display:flex;gap:4px;margin:12px 0 8px;padding:4px;background:var(--lijn);border-radius:14px}
+button{flex:1;border:0;border-radius:10px;padding:9px 4px;background:none;color:var(--zacht);font:700 13px Inter,system-ui,sans-serif;cursor:pointer}
+button.aan{background:var(--kaart);color:var(--tekst);box-shadow:0 1px 4px #0002}button span{display:block;font-weight:500;font-size:11px}
+input{width:100%;padding:12px 14px;font:inherit;border:1px solid var(--lijn);border-radius:12px;background:var(--kaart);color:var(--tekst)}
+h3{margin:14px 4px 8px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--zacht)}
+article{position:relative;background:var(--kaart);border:1px solid var(--lijn);border-radius:16px;padding:16px 18px;margin-bottom:10px;transition:.15s}
+article:hover{border-color:var(--accent);transform:translateY(-2px)}
+h2{margin:0;font-size:18px;letter-spacing:-.02em}p{margin:4px 0 12px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.meta a{font-size:12px;font-weight:700;color:var(--accent);text-decoration:none;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.meta a:not(.hoofd){position:relative;z-index:1}.hoofd::after{content:"";position:absolute;inset:0}
+.meta small{margin-left:auto}[hidden]{display:none!important}
+</style>
+<header><div><h1>Wielerinterviews</h1><small>INFO</small>
+<nav><button data-t="mannen">Mannen WT &amp; PT<span></span></button><button data-t="vrouwen">Vrouwen WT &amp; PT<span></span></button><button data-t="overige">Overige<span></span></button></nav>
+<input id="z" type="search" placeholder="Zoek renner, onderwerp of site"></div></header>
+<main>KAARTEN<p id="leeg" hidden>Geen interviews gevonden.</p></main>
+<script>let tab="mannen";const k=document.querySelectorAll("button"),kaarten=document.querySelectorAll("article");
+k.forEach(b=>{b.lastChild.textContent=[...kaarten].filter(a=>a.dataset.tab===b.dataset.t).length;b.onclick=()=>{tab=b.dataset.t;toon()}});
+function toon(){k.forEach(b=>b.className=b.dataset.t===tab?"aan":"");
+kaarten.forEach(a=>a.hidden=a.dataset.tab!==tab||!a.textContent.toLowerCase().includes(z.value.toLowerCase()));
+document.querySelectorAll("section").forEach(s=>s.hidden=!s.querySelector("article:not([hidden])"));
+leeg.hidden=!!document.querySelector("article:not([hidden])")}
+z.oninput=toon;toon()</script></html>"""
+
+def kaart(g):
+    v, e = g["v"], html.escape
+    meer = "".join(f'<a href="{e(m["url"])}">{e(n)}</a>' for n, m in g["meer"][:4])
+    return (f'<article data-tab="{g["tab"]}"><h2>{e(g["renner"])}</h2><p>{e(v["onderwerp"])}</p>'
+            f'<div class="meta"><a class="hoofd" href="{e(v["url"])}">{e(g["site"])} ↗</a>{meer}'
+            f'<small>{e(v["taal"])}</small></div></article>')
+
+def secties(groepen):
+    maanden = "jan feb mrt apr mei jun jul aug sep okt nov dec".split()
+    dagen = {}
+    for g in groepen:
+        dagen.setdefault(g["dag"], []).append(kaart(g))
+    return "".join(f'<section><h3>{d.day} {maanden[d.month-1]} {d.year}</h3>{"".join(c)}</section>'
+                   for d, c in dagen.items())
+
+def main():
+    pad = Path("data.json")
+    data = json.loads(pad.read_text(encoding="utf-8")) if pad.exists() else {}
+    gelukt = 0
+    vandaag = dt.date.today()
+    # nog niet gecontroleerde koppen ouder dan 3 maanden overslaan
+    oud = (vandaag - dt.timedelta(days=92)).isoformat()
+    data = {t: v for t, v in data.items() if "ok" in v or v["datum"] >= oud}
+    if data:
+        periodes = ["when:2d"]  # 1 dag plus 1 dag overlap
+    else:  # eerste keer: 3 maanden
+        periodes = [f"after:{vandaag - dt.timedelta(days=30*(m+1))} before:{vandaag - dt.timedelta(days=30*m - 1)}"
+                    for m in range(3)]
+    for periode in periodes:
+        for regel in EDITIES.splitlines():
+            taal, hl, gl, ceid, zoek = regel.split("|")
+            for q in zoek.split(";"):
+                url = "https://news.google.com/rss/search?" + urllib.parse.urlencode(
+                    {"q": f"{q} {periode}", "hl": hl, "gl": gl, "ceid": f"{gl}:{ceid}"})
+                try:
+                    for it in ET.fromstring(haal(url)).findall(".//item"):
+                        titel, link = it.findtext("title", ""), it.findtext("link", "")
+                        if link.startswith("https://"):
+                            datum = parsedate_to_datetime(it.findtext("pubDate")).date().isoformat()
+                            data.setdefault(titel, {"url": link, "datum": datum, "taal": taal})
+                    gelukt += 1
+                except Exception as e:
+                    print(taal, "mislukt:", e)
+                time.sleep(2)
+    if not gelukt:
+        raise SystemExit("Geen enkele zoekopdracht lukte")
+    grens = (dt.date.today() - dt.timedelta(days=365)).isoformat()
+    data = {t: v for t, v in data.items() if v["datum"] >= grens}
+    beoordeel(data)
+    pad.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    namen = {"mannen": lijst("mannen.txt"), "vrouwen": lijst("vrouwen.txt")}
+    print("Namen:", {t: len(n) for t, n in namen.items()})
+    groepen = groepeer(data, namen)
+    Path("site").mkdir(exist_ok=True)
+    info = f"Bijgewerkt {dt.date.today():%d-%m-%Y} · {len(groepen)} interviews"
+    open_ = sum("ok" not in v for v in data.values())
+    if open_:
+        info += f" · nog {open_} koppen te controleren"
+    if not all(namen.values()):
+        info += " · LET OP: mannen.txt of vrouwen.txt ontbreekt"
+    Path("site/index.html").write_text(
+        PAGINA.replace("INFO", info).replace("KAARTEN", secties(groepen)), encoding="utf-8")
+
+if __name__ == "__main__":
+    main()
