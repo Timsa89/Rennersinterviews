@@ -1,3 +1,4 @@
+# UAE Team Emirates - XRG
 Almeida João
 Balderstone Abel
 Baroncini Filippo
@@ -28,6 +29,8 @@ Vermeersch Florian
 Vine Jay
 Wellens Tim
 Yates Adam
+
+# Red Bull - BORA - hansgrohe
 Boichis Adrien
 Cattaneo Mattia
 Donati Davide
@@ -55,6 +58,8 @@ Vermeersch Gianni
 Vlasov Aleksandr
 Wandahl Frederik
 Zwiehoff Ben
+
+# Lease a Bike Men's Pro Cycling Team
 Affini Edoardo
 Armirail Bruno
 Barré Louis
@@ -85,6 +90,8 @@ van Aert Wout
 Van Kerckhove Matisse
 Vingegaard Jonas
 Zingle Axel
+
+# Decathlon CMA CGM Team
 Benoot Tiesj
 Bisiaux Léo
 Bissegger Stefan
@@ -114,6 +121,8 @@ Seixas Paul
 Sivakov Pavel
 Sparfel Aubin
 Staune-Mittet Johannes
+
+# Lidl - Trek
 Álvarez Héctor
 Arrieta Igor
 Ayuso Juan
@@ -144,6 +153,8 @@ Vergaerde Otto
 Verona Carlos
 Withen Philipsen Albert
 Zimmermann Georg
+
+# XDS Astana Team
 Arvanitou Nikiforos
 Bagioli Andrea
 Berrade Urko
@@ -173,6 +184,8 @@ Turgis Anthony
 Ulissi Diego
 Velasco Simone
 Vinokurov Nicolas
+
+# Bahrain Victorious
 Arndt Nikias
 Bauhaus Phil
 Borgo Alessandro
@@ -201,6 +214,8 @@ Valter Attila
 van der Meulen Max
 Van Mechelen Vlad
 Zambanini Edoardo
+
+# Netcompany INEOS
 Arensman Thymen
 Beloki Markel
 Bernal Egan
@@ -231,6 +246,8 @@ Valgren Michael
 Vauquelin Kévin
 Watson Sam
 Øxenberg Peter
+
+# Uno-X Mobility
 Abrahamsen Jonas
 Bevort Carl-Frederik
 Blikra Erlend
@@ -260,6 +277,8 @@ Tjøtta Martin
 Træen Torstein
 Wærenskjold Søren
 Ørn-Kristoff Felix
+
+# Soudal Safety Jogger
 Bastiaens Ayco
 Cras Steff
 Dainese Alberto
@@ -289,6 +308,8 @@ Vangheluwe Warre
 Vervaeke Louis
 Vervenne Jonathan
 Zana Filippo
+
+# Alpecin - Premier Tech
 Ballerstedt Maurice
 Belmans Lennert
 Busatto Francesco
@@ -317,6 +338,8 @@ van der Poel Mathieu
 Van Hemelen Vincent
 van Uden Casper
 Verstrynge Emiel
+
+# EF Education - EasyPost
 Agostinacchio Mattia
 Albanese Vincenzo
 Baudin Alex
@@ -346,6 +369,8 @@ Sweeny Harry
 van den Berg Marijn
 Van Der Lee Jardi
 Walker Max
+
+# Movistar Team
 Adrià Roger
 Arcas Jorge
 Aular Orluis
@@ -375,6 +400,8 @@ Sanchez Pelayo
 Tesfazion Natnael
 Uijtdebroeks Cian
 Uriarte Diego
+
+# Team Jayco GreenEdge
 Ackermann Pascal
 Bleddyn Oliver
 Capiot Amaury
@@ -405,6 +432,8 @@ Smithson Jed
 Vendrame Andrea
 Welsford Sam
 Wiggins Ben
+
+# Lotto Intermarché
 Aerts Toon
 Artz Huub
 Berckmoes Jenno
@@ -435,6 +464,8 @@ Vansevenant Mauri
 Veistroffer Baptiste
 Venturini Clément
 Widar Jarno
+
+# NSN Cycling Team
 Asgreen Kasper
 Askey Lewis
 Bennett George
@@ -465,6 +496,8 @@ Van Tricht Floris
 Verbrugghe Jens
 Vernon Ethan
 Williams Stephen
+
+# Groupama - FDJ United
 Barthe Cyril
 Berthet Clément
 Bower Lewis
@@ -494,6 +527,8 @@ Pacher Quentin
 Rolland Brieuc
 Russo Clément
 Tronchon Bastien
+
+# Team Picnic PostNL
 Barguil Warren
 Biesterbos Frits
 Bolle Bert
@@ -522,6 +557,8 @@ Poole Max
 van den Berg Julius
 van den Broek Frank
 Vlot Mees
+
+# Pinarello Q36.5 Pro Cycling Team
 August AJ
 Azparren Xabier
 Ballerini Davide
@@ -550,6 +587,8 @@ Schmid Mauro
 Van Moer Brent
 Wright Fred
 Zukowsky Nickolas
+
+# Tudor Pro Cycling Team
 Barta William
 Brenner Marco
 de Kleijn Arvid
@@ -579,6 +618,8 @@ Warbasse Lawrence
 Weiss Fabian
 Wilksch Hannes
 Zijlaard Maikel
+
+# Cofidis
 Allegaert Piet
 Aniolkowski Stanislaw
 Aranburu Alex
@@ -609,6 +650,8 @@ Thierry Pierre
 Thomas Benjamin
 Tolio Alex
 Zamperini Edoardo
+
+# XEFI
 Bodet Vincent
 Boulahoite Rayan
 Conor Paul
@@ -633,6 +676,8 @@ Rogers Cameron
 Simon Yohann
 Tesson Jason
 Vadic Baptiste
+
+# Unibet Rose Rockets
 Augé Ronan
 Bloem Joren
 Bouwman Koen
@@ -661,6 +706,8 @@ Sénéchal Florian
 Stockman Abram
 Toupalik Adam
 Townsend Rory
+
+# Caja Rural - Seguros RGA
 Barbas Rafael
 Barceló Fernando
 Bou Joan
@@ -688,6 +735,8 @@ Sorarrain Gorka
 Umba Santiago
 Villar Iker
 Wenzel Mats
+
+# Burgos Burpellet BH
 Alleno Clément
 Álvarez Rodrigo
 Aparicio Mario
@@ -709,6 +758,8 @@ Quartucci Lorenzo
 Rey Martin
 Tadeo Aimar
 Vercher Mattéo
+
+# Team Hayf Sports VisitMalta
 Bais Mattia
 Belletta Dario
 Benito Adrián
@@ -730,6 +781,8 @@ Sevilla Diego
 Terada Yoshiki
 Tercero Fernando
 Tonelli Alessandro
+
+# Toscana NIPPO Rali
 Arashiro Yukiya
 Bruno Andrea
 Einhorn Itamar
@@ -750,6 +803,8 @@ Tsarenko Kyrylo
 Verrando Luca
 Verre Alessandro
 Viviani Attilio
+
+# Euskaltel - Euskadi
 Agirre Jon
 Aguirre Yago
 Alustiza Nicolas
@@ -772,6 +827,8 @@ Suarez Alain
 Ugarte Gari
 van der Tuuk Axel
 van der Tuuk Danny
+
+# MBH Bank Proteam
 Ambrosini Matteo
 Bagatin Christian
 Battistella Samuele
@@ -798,6 +855,8 @@ Rota Lorenzo
 Takacs Zsombor
 Valent Márk
 Zoccarato Samuele
+
+# Bardiani CSF 7 Saber
 Casagrande Diego
 Cettolin Filippo
 Cruz Martínez Edward
@@ -818,6 +877,8 @@ Stenico Mattia
 Tarozzi Manuele
 Tsvetkov Nikita
 Zanoncello Enrico
+
+# Modern Adventure Factor Racing
 Boardman Samuel
 Burnett Josh
 Carpenter Robin
@@ -843,6 +904,8 @@ Stewart Mark
 Stites Tyler
 Towers Lucas
 Wright Paul
+
+# Geen contract
 Bennett Sam
 Formolo Davide
 Van Asbroeck Tom
