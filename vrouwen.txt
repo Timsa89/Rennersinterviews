@@ -1,3 +1,4 @@
+# UAE Team L'IMAD
 Backstedt Elynor
 Garcia Mavi
 Gasparrini Eleonora
@@ -18,6 +19,8 @@ Swinkels Karlijn
 Venturelli Federica
 Williams Lily
 Wlodarczyk Dominika
+
+# TotalEnergies - FDJ UNITED
 Berthet Juliette
 Chabbey Elise
 Courtney Kate
@@ -37,6 +40,8 @@ van Agt Eva
 van Empel Fem
 Vollering Demi
 Wiel Jade
+
+# Team SD Worx - Protime
 Barbieri Rachele
 Bredewold Mischa
 Cavallar Valentina
@@ -53,6 +58,8 @@ van Belle Lisa
 van der Breggen Anna
 Vinke Nienke
 Wiebes Lorena
+
+# CANYON//SRAM Scalable Capital
 Backstedt Zoe
 Baker Georgia
 Berteau Victoire
@@ -68,6 +75,8 @@ Niedermaier Antonia
 Paladin Soraya
 Skalniak-Sójka Agnieszka
 van Anrooij Shirin
+
+# Rabobank | Lease a Bike Women's Pro Cycling Team
 Bunel Marion
 Chladonová Viktória
 de Vries Femke
@@ -83,6 +92,8 @@ Veenhoven Nienke
 Vigié Margaux
 Vos Marianne
 Wolff Imogen
+
+# Lidl - Trek
 Adegeest Loes
 Balsamo Elisa
 Bauernfeind Ricarda
@@ -100,6 +111,8 @@ Norsgaard Emma
 Sierra Arlenis
 Vanpachtenbeke Margot
 Vas Blanka
+
+# Fenix-Premier Tech
 Alvarado Ceylin del Carmen
 Borgström Julia
 De Wilde Julie
@@ -115,6 +128,8 @@ van der Heijden Inge
 Van Eynde Fien
 Van Sinaey Xaydee
 Wilson-Haffenden Felicity
+
+# EF Education
 Berton Nina
 Bone Lisa
 De Buysser Auke
@@ -129,6 +144,8 @@ Vallieres Magdeleine
 van der Wolf Babette
 Vollering Bodine
 Volstad Alexandra
+
+# AG Insurance - Soudal Team
 Andersson Caroline
 Arens Megan
 Borghesi Letizia
@@ -146,6 +163,8 @@ Thomson Noemie
 Van De Velde Julie
 Verhulst-Wild Gladys
 Zigart Urska
+
+# Movistar Team
 Barale Francesca
 Benito Mireia
 Biannic Aude
@@ -163,6 +182,8 @@ Ostiz Paula
 Oudeman Maud
 Reusser Marlen
 Ungerova Sofia
+
+# Team Jayco GreenEdge
 Appleton Talia
 Boothman Erin
 Chapman Brodie
@@ -179,6 +200,8 @@ Talbot Josie
 Trinca Colonel Monica
 Vitillo Matilde
 Wyllie Ella
+
+# Human Powered Health
 Buijsman Nina
 Cipressi Carlotta
 Coles-Lyster Maggie
@@ -199,6 +222,8 @@ Stiasny Petra
 Ton Quinty
 van Rooijen Sofie
 Zanardi Silvia
+
+# Uno-X Mobility
 Aalerud Katrine
 Aasebø Kamilla
 Ahtosalo Anniina
@@ -219,6 +244,8 @@ Pellegrini Francesca
 Tomasi Laura
 Vigilia Alessia
 Zanetti Linda
+
+# Team Picnic PostNL
 Bobnar Nika
 Ciabocco Eleonora
 Clay Robyn
@@ -234,6 +261,8 @@ Realini Gaia
 Roldan Mara
 Storrie Becky
 Tripcevich Sofia
+
+# Laboral Kutxa - Fundación Euskadi
 Alonso Sandra
 Amondarain Naia
 Aranguren Irati
@@ -248,6 +277,8 @@ Serrano Ayala
 Soto Campos Catalina
 Urteaga Sorazu Maite
 van 't Geloof Marjolein
+
+# VolkerWessels Cycling Team
 Bolks Florien
 Boogaard Maaike
 Dijkstra Anneke
@@ -264,6 +295,8 @@ Uneken Lonneke
 van der Hulst Amber
 Vijn Evelien
 von Berswordt-Wallrabe Sophie
+
+# Cofidis Women Team
 Alzini Martina
 Bihan Zoé
 Borras Marion
@@ -279,6 +312,8 @@ Le Mouel Célia
 Ludwig Hannah
 Mul Malwina
 Quagliotto Nadia
+
+# Lotto Intermarché Ladies
 Boels Dina
 Borghesi Giada
 Brouwers Julie
@@ -294,6 +329,8 @@ Seynave Ilken
 Tas Sandrine
 Vervloet Sterre
 Wittevrongel Lani
+
+# Ma Petite Entreprise
 Abgrall Noémie
 Arici Sofia
 Burquier Line
@@ -305,6 +342,8 @@ Rondel Léa
 Rouat Ilona
 Stern Léa
 Vanhove Marith
+
+# St Michel - Preference Home - Auber93
 Chereau Clémence
 Emond Clara
 Fidanza Arianna
@@ -321,6 +360,8 @@ Roussel Elyne
 Segato Gaia
 Tonetti Cristina
 Wreszin Caroline
+
+# Mayenne Monbana My Pie
 Asencio Laura
 Coutinho Alice
 Gaugain Heidi
@@ -334,6 +375,8 @@ Quinn Natalie
 Reghini Chiara
 Silo Giada
 Valentin Constance
+
+# Decathlon CMA CGM Team
 Baud Justine
 Bego Julie
 Castro Lidia
@@ -347,6 +390,8 @@ Roche Zoe
 Sander Laura Lizette
 Schampaert Lien
 Seiwald Greta
+
+# Rensters zonder contract
 Ragusa Katia
 Blanco Iurani
 Kuijpers Evy
